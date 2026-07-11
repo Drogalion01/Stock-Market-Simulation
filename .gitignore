@@ -1,0 +1,36 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# --- Virtual env ---
+.venv/
+venv/
+env/
+
+# --- Test / coverage ---
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+
+# --- Tooling caches (NOT source) ---
+.puku/                  # Puku AI editor cache (embeddings DB)
+.mypy_cache/
+.ruff_cache/
+.idea/
+.vscode/
+
+# --- Run artifacts (large generated files; reproduce via scripts/run_baseline.py) ---
+runs/
+*.parquet
+*.csv
+
+# --- OS noise ---
+.DS_Store
+Thumbs.db
