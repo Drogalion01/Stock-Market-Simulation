@@ -1,0 +1,22 @@
+{
+  "agents": [
+    "b1",
+    "mm",
+    "mom",
+    "noise1",
+    "rev"
+  ],
+  "config": {
+    "initial_book_base_size": 100,
+    "initial_book_decay": 0.7,
+    "initial_book_levels": 10,
+    "mu": 0.05,
+    "s0": 100.0,
+    "sigma_base": 0.2,
+    "tick_size": 0.01
+  },
+  "n_fills": 135,
+  "n_snapshots": 391,
+  "n_ticks": 390,
+  "seed": 42
+}

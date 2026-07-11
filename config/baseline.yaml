@@ -1,0 +1,54 @@
+# baseline.yaml — canonical stoxsim run configuration.
+#
+# Every field is consumed by `scripts/run_from_config.py`. The runner
+# hydrates a `MarketConfig` from `market`, builds the agent roster from
+# `agents:` (using class names from the `agents` package), and invokes
+# `Market.run(n_ticks=ticks)`. The output goes to `out` (default
+# `runs/<name>`).
+
+name: baseline
+seed: 42
+ticks: 390            # one simulated trading day (390 minutes)
+out: runs/baseline
+fmt: parquet          # parquet | csv
+
+market:
+  s0: 100.0
+  mu: 0.05
+  sigma_base: 0.20
+  tick_size: 0.01
+  initial_book_levels: 10
+  initial_book_base_size: 100
+  initial_book_decay: 0.7
+
+agents:
+  - type: MarketMakerAgent
+    params:
+      agent_id: mm
+
+  - type: NoiseAgent
+    params:
+      agent_id: noise1
+      participation: 0.3
+      max_qty: 3
+      seed_offset: 42        # gets overridden by the run seed
+
+  - type: MomentumAgent
+    params:
+      agent_id: mom
+      half_life: 30
+      threshold: 0.001
+      trade_size: 2
+
+  - type: MeanReversionAgent
+    params:
+      agent_id: rev
+      half_life: 80
+      threshold: 0.002
+      trade_size: 2
+
+  - type: BuyAndHoldAgent
+    params:
+      agent_id: b1
+      target_qty: 30
+      max_fill_per_tick: 10
