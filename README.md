@@ -30,7 +30,14 @@ streamlit run app.py
 
 # 5. Run the full test suite
 pytest            # 64 tests
+
+# 6. (One-time per clone) Wire up the pre-commit guard
+git config core.hooksPath .githooks
 ```
+
+The pre-commit hook blocks commits that stage large files or editor-cache
+directories (`.puku/puku-embeddings.db` is 175 MB and will silently sneak
+into commits otherwise — see [`.githooks/README.md`](.githooks/README.md)).
 
 That's it. Pointing the dashboard at any `runs/<name>/` directory is enough
 to inspect past runs.
