@@ -21,6 +21,9 @@ htmlcov/
 
 # --- Tooling caches (NOT source) ---
 .puku/                  # Puku AI editor cache (embeddings DB)
+.puku.bak/              # backup created during earlier gitignored experiments
+.agents/                # Puku / Claude-style per-project skill symlinks
+.claude/
 .mypy_cache/
 .ruff_cache/
 .idea/

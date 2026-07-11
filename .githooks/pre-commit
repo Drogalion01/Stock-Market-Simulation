@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# Pre-commit guard: reject any commit that stages a file larger than 1 MB
+# or matches one of the editor-cache directories we never want tracked.
+# This makes "I ran `git add .` and forgot about the Puku embeddings DB"
+# a hard failure rather than a 100 MB surprise on push.
+
+set -euo pipefail
+MAX_BYTES=$((1024 * 1024))   # 1 MB
+
+# Paths we never want in the repo, even if .gitignore is bypassed
+FORBIDDEN_DIRS=( ".puku" ".puku.bak" ".agents" ".claude" ".venv" "runs" ".pytest_cache" "__pycache__" )
+FORBIDDEN_GLOBS=( "*.egg-info" "*.parquet" "*.csv" "*.pyc" )
+
+offending=0
+
+while IFS= read -r -d '' f; do
+    rel="$f"
+    # check forbidden path segments
+    for d in "${FORBIDDEN_DIRS[@]}"; do
+        case "/${rel}" in
+            *"/${d}/"*|"${d}/"*|"/${d}") echo "FORBIDDEN: ${rel} is inside ${d}"; offending=1 ;;
+        esac
+    done
+    # check size if file exists on disk
+    if [ -f "$rel" ]; then
+        size=$(wc -c < "$rel" | tr -d ' ')
+        if [ "$size" -gt "$MAX_BYTES" ]; then
+            mb=$((size / 1024 / 1024))
+            echo "TOO BIG: ${rel} is ${mb} MB (> 1 MB) — refusing to commit"
+            offending=1
+        fi
+    fi
+done < <(git diff --cached --name-only --diff-filter=ACMRT -z)
+
+if [ "$offending" -ne 0 ]; then
+    echo
+    echo "pre-commit hook blocked this commit. To bypass (NOT recommended): git commit --no-verify"
+    exit 1
+fi
